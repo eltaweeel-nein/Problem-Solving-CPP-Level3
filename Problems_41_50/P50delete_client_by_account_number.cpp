@@ -80,7 +80,7 @@ void print_client_record(stclient client){
     cout << "| " << left << setw(12) << client.phone;
     cout << "| " << left << setw(12) << client.account_balance;
 }
-bool mark_client_for_delete_by_account_number(string account_number, vector <stclient> clients){
+bool mark_client_for_delete_by_account_number(string account_number, vector <stclient>& clients){
     for (stclient& c : clients){
         if(c.account_number == account_number){
             c.mark_for_delete = true;
@@ -89,15 +89,15 @@ bool mark_client_for_delete_by_account_number(string account_number, vector <stc
     }
     return false;
 }
-bool delete_client_by_account_number(string account_number, vector <stclient> clients){
+bool delete_client_by_account_number(string account_number, vector <stclient>& clients){
     stclient client;
     char answer = 'n';
     if(find_client_by_account_number(account_number, client)){
-        print_client_record(client)
-        cout << "\n\nAre you sure you want to delete client? \nn/y?"
+        print_client_record(client);
+        cout << "\n\nAre you sure you want to delete client? \nn/y?";
         cin >> answer;
         if(answer == 'y' || answer == 'Y'){
-            mark_client_for_delete_by_account_number()
+            mark_client_for_delete_by_account_number(account_number, clients);
         }
     }
 }
